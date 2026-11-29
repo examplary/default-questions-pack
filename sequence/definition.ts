@@ -142,10 +142,6 @@ The student might instead use letters to specify their answer, eg. 'A' for the f
       en: "Add item",
       nl: "Item toevoegen",
     },
-    "drag-handle": {
-      en: "Drag item {{position}}",
-      nl: "Sleep item {{position}}",
-    },
     "move-up": {
       en: "Move item {{position}} up",
       nl: "Verplaats item {{position}} omhoog",

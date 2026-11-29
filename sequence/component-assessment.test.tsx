@@ -22,8 +22,8 @@ const rows = () =>
 const shown = () =>
   rows().map((row) => row.querySelector(".flex-1")?.textContent);
 
-const button = (index: number, target: "up" | "down" | "handle") =>
-  rows()[index].querySelector<HTMLButtonElement>(`[data-focus="${target}"]`)!;
+const button = (index: number, target: "up" | "down") =>
+  rows()[index].querySelector<HTMLButtonElement>(`[data-focus="${target}"]`);
 
 describe("unchanged order", () => {
   it("saves the displayed order as the answer on mount", () => {
@@ -83,30 +83,30 @@ describe("unchanged order", () => {
 });
 
 describe("move buttons", () => {
-  it("moves an item up", () => {
+  it("moves an item up and focuses its card at the top", () => {
     const harness = renderAssessment(AssessmentComponent, { settings, answer });
 
-    fireEvent.click(button(1, "up"));
+    fireEvent.click(button(1, "up")!);
 
     expect(harness.lastSaved()?.value).toEqual(["Second", "First", "Third"]);
     expect(shown()).toEqual(["Second", "First", "Third"]);
-    expect(document.activeElement).toBe(button(0, "handle"));
+    expect(document.activeElement).toBe(rows()[0]);
   });
 
   it("moves an item down and keeps focus on its down button", () => {
     const harness = renderAssessment(AssessmentComponent, { settings, answer });
 
-    fireEvent.click(button(0, "down"));
+    fireEvent.click(button(0, "down")!);
 
     expect(harness.lastSaved()?.value).toEqual(["Second", "First", "Third"]);
     expect(document.activeElement).toBe(button(1, "down"));
   });
 
-  it("disables moving past the ends of the list", () => {
+  it("has no buttons to move past the ends of the list", () => {
     renderAssessment(AssessmentComponent, { settings, answer });
 
-    expect(button(0, "up").disabled).toBe(true);
-    expect(button(2, "down").disabled).toBe(true);
+    expect(button(0, "up")).toBeNull();
+    expect(button(2, "down")).toBeNull();
   });
 });
 

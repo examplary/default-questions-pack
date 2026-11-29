@@ -4,7 +4,8 @@ import {
   DndContext,
   closestCenter,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
@@ -17,7 +18,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { FrontendAssessmentComponent, RichTextDisplay } from "@examplary/ui";
-import { ChevronDownIcon, ChevronUpIcon, GripVerticalIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronUpIcon, MenuIcon } from "lucide-react";
 
 const AssessmentComponent: FrontendAssessmentComponent = ({
   question,
@@ -37,7 +38,7 @@ const AssessmentComponent: FrontendAssessmentComponent = ({
   const listRef = useRef<HTMLDivElement>(null);
   const [focusAfterMove, setFocusAfterMove] = useState<{
     index: number;
-    target: string;
+    target?: string;
   }>();
 
   const saveOrder = (order: string[]) =>
@@ -51,20 +52,23 @@ const AssessmentComponent: FrontendAssessmentComponent = ({
   useEffect(() => {
     if (!focusAfterMove) return;
     const row = listRef.current?.children[focusAfterMove.index];
-    const target =
-      row?.querySelector<HTMLElement>(
-        `[data-focus="${focusAfterMove.target}"]:not(:disabled)`,
-      ) ?? row?.querySelector<HTMLElement>('[data-focus="handle"]');
-    target?.focus();
+    const button = row?.querySelector<HTMLElement>(
+      `[data-focus="${focusAfterMove.target}"]`,
+    );
+    (button ?? (row as HTMLElement))?.focus();
   }, [focusAfterMove]);
 
-  const move = (from: number, to: number, target = "handle") => {
+  const move = (from: number, to: number, target?: string) => {
     saveOrder(arrayMove(options, from, to));
     setFocusAfterMove({ index: to, target });
   };
 
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(MouseSensor),
+    // A short press keeps swiping free to scroll the page
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 200, tolerance: 5 },
+    }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     }),
@@ -103,7 +107,7 @@ const AssessmentComponent: FrontendAssessmentComponent = ({
         items={options.map((_, i) => i.toString())}
         strategy={verticalListSortingStrategy}
       >
-        <div ref={listRef}>
+        <div ref={listRef} role="list">
           {options.map((value, index) => (
             <SortableItem
               key={index}
@@ -122,8 +126,8 @@ const AssessmentComponent: FrontendAssessmentComponent = ({
   );
 };
 
-const iconButton =
-  "p-2 rounded-full text-zinc-400 hover:text-zinc-700 outline-none focus-visible:ring-2 focus-visible:ring-zinc-800 disabled:opacity-30 disabled:pointer-events-none";
+const moveButton =
+  "sr-only focus-visible:not-sr-only p-2 rounded-full text-zinc-400 outline-none focus-visible:ring-2 focus-visible:ring-zinc-800";
 
 const SortableItem = ({ index, value, isLast, onMove, t }) => {
   const {
@@ -133,7 +137,11 @@ const SortableItem = ({ index, value, isLast, onMove, t }) => {
     setActivatorNodeRef,
     transform,
     transition,
-  } = useSortable({ id: index.toString() });
+  } = useSortable({
+    id: index.toString(),
+    // Unlike a button, a list item keeps its content and move buttons readable
+    attributes: { role: "listitem" },
+  });
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -143,48 +151,48 @@ const SortableItem = ({ index, value, isLast, onMove, t }) => {
 
   return (
     <div
-      ref={setNodeRef}
-      className="mb-2 flex items-center px-1 rounded-4xl border border-border bg-white"
+      // As the activator, the card ignores keys pressed on its move buttons
+      ref={(node) => {
+        setNodeRef(node);
+        setActivatorNodeRef(node);
+      }}
+      className="mb-2 flex items-center px-1 rounded-4xl border border-border bg-white cursor-move select-none touch-manipulation outline-none focus-visible:ring-2 focus-visible:ring-zinc-800"
       style={style}
       data-type="option"
+      {...attributes}
+      {...listeners}
     >
-      <button
-        type="button"
-        ref={setActivatorNodeRef}
-        className={`${iconButton} touch-none cursor-grab`}
-        aria-label={t("drag-handle", label)}
-        data-focus="handle"
-        {...attributes}
-        {...listeners}
-      >
-        <GripVerticalIcon className="size-4" />
-      </button>
+      <div className="p-3 text-zinc-400">
+        <MenuIcon className="size-3.5" />
+      </div>
       <div className="min-w-5 text-sm font-medium font-heading text-zinc-500 text-right">
         {index + 1}.{" "}
       </div>
       <div className="flex-1 p-2 text-sm">
         <RichTextDisplay>{value}</RichTextDisplay>
       </div>
-      <button
-        type="button"
-        className={iconButton}
-        aria-label={t("move-up", label)}
-        data-focus="up"
-        disabled={index === 0}
-        onClick={() => onMove(-1, "up")}
-      >
-        <ChevronUpIcon className="size-4" />
-      </button>
-      <button
-        type="button"
-        className={iconButton}
-        aria-label={t("move-down", label)}
-        data-focus="down"
-        disabled={isLast}
-        onClick={() => onMove(1, "down")}
-      >
-        <ChevronDownIcon className="size-4" />
-      </button>
+      {index > 0 && (
+        <button
+          type="button"
+          className={moveButton}
+          aria-label={t("move-up", label)}
+          data-focus="up"
+          onClick={() => onMove(-1, "up")}
+        >
+          <ChevronUpIcon className="size-4" />
+        </button>
+      )}
+      {!isLast && (
+        <button
+          type="button"
+          className={moveButton}
+          aria-label={t("move-down", label)}
+          data-focus="down"
+          onClick={() => onMove(1, "down")}
+        >
+          <ChevronDownIcon className="size-4" />
+        </button>
+      )}
     </div>
   );
 };
