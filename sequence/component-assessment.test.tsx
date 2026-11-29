@@ -1,4 +1,6 @@
-import { fireEvent } from "@testing-library/react";
+import { useEffect, useState } from "react";
+
+import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { dragOnto, dragToNowhere } from "../.tests/dnd";
@@ -28,6 +30,36 @@ describe("unchanged order", () => {
     const harness = renderAssessment(AssessmentComponent, { settings });
 
     expect(harness.lastSaved()).toEqual({ value: shown(), completed: true });
+  });
+
+  it("saves again when the host resets the answer after mounting", () => {
+    const onSave = vi.fn();
+
+    // Like the exam player, whose initialization effect runs after ours
+    const ResettingHost = () => {
+      const [answer, setAnswer] = useState<any>();
+      const [, setInitialized] = useState(false);
+      useEffect(() => {
+        setAnswer(undefined);
+        setInitialized(true);
+      }, []);
+      return (
+        <AssessmentComponent
+          {...({} as any)}
+          question={{ id: "question-1", settings }}
+          answer={answer}
+          saveAnswer={async (saved) => {
+            onSave(saved);
+            setAnswer(saved);
+          }}
+          t={(key: string) => key}
+        />
+      );
+    };
+    render(<ResettingHost />);
+
+    expect(onSave).toHaveBeenCalledTimes(2);
+    expect(shown()).toEqual(onSave.mock.lastCall?.[0].value);
   });
 
   it("keeps an existing answer", () => {

@@ -43,9 +43,10 @@ const AssessmentComponent: FrontendAssessmentComponent = ({
   const saveOrder = (order: string[]) =>
     saveAnswer({ value: order, completed: true });
 
+  // No dependency list: the host may reset the answer after mounting us
   useEffect(() => {
     if (!answer?.value && !reviewMode) saveOrder(shuffledOptions);
-  }, [question.id]);
+  });
 
   useEffect(() => {
     if (!focusAfterMove) return;
