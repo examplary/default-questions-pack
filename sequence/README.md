@@ -10,7 +10,7 @@ Five or fewer items keeps the question sharp; with more items, a single slip cas
 
 ## How it works for students
 
-The items appear in a random order, and the student drags them into the sequence they believe is correct. Answering takes about 2 minutes.
+The items appear in a random order, and the student drags them (by the handle) into the sequence they believe is correct, or moves them with the up and down buttons, which also work with a keyboard or screen reader. The order shown counts as the answer, even if the student leaves it unchanged. Answering takes about 2 minutes.
 
 ## Grading
 

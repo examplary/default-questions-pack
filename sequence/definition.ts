@@ -142,6 +142,38 @@ The student might instead use letters to specify their answer, eg. 'A' for the f
       en: "Add item",
       nl: "Item toevoegen",
     },
+    "drag-handle": {
+      en: "Drag item {{position}}",
+      nl: "Sleep item {{position}}",
+    },
+    "move-up": {
+      en: "Move item {{position}} up",
+      nl: "Verplaats item {{position}} omhoog",
+    },
+    "move-down": {
+      en: "Move item {{position}} down",
+      nl: "Verplaats item {{position}} omlaag",
+    },
+    "drag-instructions": {
+      en: "To pick up an item, press space or enter. Use the arrow keys to move it, then press space or enter again to drop it, or escape to cancel.",
+      nl: "Druk op spatie of enter om een item op te pakken. Gebruik de pijltjestoetsen om het te verplaatsen en druk nogmaals op spatie of enter om het neer te zetten, of op escape om te annuleren.",
+    },
+    "drag-start": {
+      en: "Picked up item {{position}} of {{total}}.",
+      nl: "Item {{position}} van {{total}} opgepakt.",
+    },
+    "drag-over": {
+      en: "Item is now at position {{position}} of {{total}}.",
+      nl: "Item staat nu op positie {{position}} van {{total}}.",
+    },
+    "drag-end": {
+      en: "Item dropped at position {{position}} of {{total}}.",
+      nl: "Item neergezet op positie {{position}} van {{total}}.",
+    },
+    "drag-cancel": {
+      en: "Moving cancelled. The item is back at position {{position}} of {{total}}.",
+      nl: "Verplaatsen geannuleerd. Het item staat weer op positie {{position}} van {{total}}.",
+    },
   },
   // Example question and answer per language, the Dutch merged over the English
   metadata: {

@@ -10,7 +10,7 @@ Met vijf items of minder blijft de vraag scherp; bij meer items zorgt één verg
 
 ## Zo werkt het voor leerlingen
 
-De items verschijnen in willekeurige volgorde, en de leerling sleept ze in de volgorde die hij of zij juist vindt. Beantwoorden duurt ongeveer 2 minuten.
+De items verschijnen in willekeurige volgorde, en de leerling sleept ze (aan de greep) in de volgorde die hij of zij juist vindt, of verplaatst ze met de knoppen omhoog en omlaag, die ook werken met een toetsenbord of schermlezer. De getoonde volgorde telt als antwoord, ook als de leerling niets verandert. Beantwoorden duurt ongeveer 2 minuten.
 
 ## Nakijken
 
