@@ -66,15 +66,16 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
   const handleImageUpload = async (index: number) => {
     try {
       setUploading(index.toString());
-      const { url } = await api.uploadFile("image/*");
+      const file = await api.uploadFile("image/*");
+      if (!file) return;
 
       const newOptions = [...options];
       if (index === options.length) {
-        newOptions.push({ value: url, correct: false });
+        newOptions.push({ value: file.url, correct: false });
       } else {
         newOptions[index] = {
           ...newOptions[index],
-          value: url,
+          value: file.url,
         };
       }
       updateOptions(newOptions);

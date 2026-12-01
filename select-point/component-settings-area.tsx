@@ -18,9 +18,11 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
   const uploadImage = async () => {
     setUploading(true);
     try {
-      const { url } = await api.uploadFile("image/*");
+      const file = await api.uploadFile("image/*");
+      if (!file) return;
+
       setMultipleSettings({
-        image: url,
+        image: file.url,
         width: undefined,
         height: undefined,
         areas: [],
