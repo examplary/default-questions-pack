@@ -139,6 +139,7 @@ const SortableItem = ({ index, value, isLast, onMove, t }) => {
     transition,
   } = useSortable({
     id: index.toString(),
+    animateLayoutChanges: () => false,
     // Unlike a button, a list item keeps its content and move buttons readable
     attributes: { role: "listitem" },
   });
