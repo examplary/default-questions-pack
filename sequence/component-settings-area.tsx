@@ -85,7 +85,7 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
 
 const SortableItem = ({ index, value, options, setOptions, t }) => {
   const { attributes, listeners, setNodeRef, transform, transition } =
-    useSortable({ id: index.toString() });
+    useSortable({ id: index.toString(), animateLayoutChanges: () => false });
 
   const style = {
     transform: CSS.Transform.toString(transform),
