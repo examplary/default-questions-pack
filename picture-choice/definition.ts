@@ -84,7 +84,7 @@ The printed sheet labels the pictures with letters, so the student will usually 
         options: {
           shuffle: "=$.question.settings.shuffleAnswers",
           choices:
-            "=$map($.question.settings.options, function($option, $index) { { 'identifier': $option, 'content': '<img src=\"' & $option & '\" />' } })",
+            "=$map($.question.settings.options, function($option, $index) { { 'identifier': $option, 'content': '<img src=\"' & $replace($option, '\"', '&quot;') & '\" />' } })",
           minChoices: 1,
           maxChoices: 1,
         },
