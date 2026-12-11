@@ -10,7 +10,9 @@ import {
 } from "@examplary/ui";
 import { PencilIcon } from "lucide-react";
 
-// Hidden until the image is hovered, or the button gets keyboard focus
+// Hidden until the image is hovered, or the button gets keyboard focus. The
+// `not-*` variants keep a bare `opacity-0` off the button: the dashboard's own
+// utilities layer would beat this app's `group-hover:opacity-100`
 export const ImageDescriptionButton = ({
   value,
   onChange,
@@ -28,7 +30,7 @@ export const ImageDescriptionButton = ({
         <Button
           variant="white"
           size="sm"
-          className="absolute right-2 bottom-2 h-7 px-2 text-xs opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+          className="absolute right-2 bottom-2 h-7 px-2 text-xs transition-opacity not-group-hover:not-focus-visible:not-data-[state=open]:opacity-0"
         >
           <PencilIcon />
           {t(value ? "edit-description" : "add-description")}

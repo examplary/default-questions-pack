@@ -29,10 +29,11 @@ export const PointList = ({
 
   return (
     // Mouse users see the points on the image, so the list only shows while a
-    // keyboard user is in it
+    // keyboard user is in it; no bare `sr-only`, for the same reason as in
+    // image-description-button.tsx
     <ul
       aria-label={t("your-points")}
-      className="sr-only space-y-1 text-sm focus-within:not-sr-only"
+      className="space-y-1 text-sm not-focus-within:sr-only"
     >
       {points.map((point, index) => {
         const number = index + 1;
