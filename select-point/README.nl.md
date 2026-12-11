@@ -10,7 +10,7 @@ Het vraagtype punt aanwijzen (QTI _select point_) toont een afbeelding waarop le
 
 Leerlingen klikken op de afbeelding om een punt te plaatsen, en klikken op een punt om het te verwijderen. Is het maximale aantal punten bereikt, dan vervangt een nieuw punt het eerst geplaatste punt.
 
-Zonder muis gaan leerlingen met Tab naar de afbeelding, verplaatsen ze een vizier met de pijltjestoetsen (met Shift gaat het sneller) en plaatsen ze een punt met Enter of Spatie. Onder de afbeelding staan de geplaatste punten, elk met een knop om het te verwijderen, en schermlezers lezen de positie van het vizier voor als percentage van de afbeelding.
+Zonder muis gaan leerlingen met Tab naar de afbeelding, verplaatsen ze een vizier met de pijltjestoetsen (met Shift gaat het sneller) en plaatsen ze een punt met Enter of Spatie. Schermlezers krijgen een lijst met de geplaatste punten, elk met een knop om het te verwijderen, die onder de afbeelding verschijnt zolang een toetsenbordgebruiker erdoorheen tabt; en schermlezers lezen de positie van het vizier voor als percentage van de afbeelding.
 
 ## Nakijken
 

@@ -10,7 +10,7 @@ The select point question type (QTI _select point_) shows an image on which stud
 
 Students click the image to place a point, and click a point to remove it. When the maximum number of points is reached, a new point replaces the earliest one.
 
-Without a mouse, students tab to the image and move a crosshair with the arrow keys (Shift moves faster), and press Enter or Space to place a point. Placed points are listed below the image, each with a button to remove it, and screen readers announce the crosshair's position as a percentage of the image.
+Without a mouse, students tab to the image and move a crosshair with the arrow keys (Shift moves faster), and press Enter or Space to place a point. Placed points are listed for screen readers, each with a button to remove it, and the list shows below the image while a keyboard user tabs through it; and screen readers announce the crosshair's position as a percentage of the image.
 
 ## Grading
 

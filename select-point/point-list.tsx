@@ -28,7 +28,12 @@ export const PointList = ({
   };
 
   return (
-    <ul aria-label={t("your-points")} className="space-y-1 text-sm">
+    // Mouse users see the points on the image, so the list only shows while a
+    // keyboard user is in it
+    <ul
+      aria-label={t("your-points")}
+      className="sr-only space-y-1 text-sm focus-within:not-sr-only"
+    >
       {points.map((point, index) => {
         const number = index + 1;
         return (
