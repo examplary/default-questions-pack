@@ -1,10 +1,13 @@
 import { FrontendPrintComponent } from "@examplary/ui";
 
-import { PointImage } from "./shared";
+import { PointImage } from "./point-image";
 
-const PrintComponent: FrontendPrintComponent = ({ question }) => (
+const PrintComponent: FrontendPrintComponent = ({ question, t }) => (
   <div className="mt-2">
-    <PointImage settings={question.settings} />
+    <PointImage
+      settings={question.settings}
+      alt={question.settings.imageDescription || t("image")}
+    />
   </div>
 );
 

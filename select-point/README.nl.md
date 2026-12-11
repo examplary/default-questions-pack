@@ -10,6 +10,8 @@ Het vraagtype punt aanwijzen (QTI _select point_) toont een afbeelding waarop le
 
 Leerlingen klikken op de afbeelding om een punt te plaatsen, en klikken op een punt om het te verwijderen. Is het maximale aantal punten bereikt, dan vervangt een nieuw punt het eerst geplaatste punt.
 
+Zonder muis gaan leerlingen met Tab naar de afbeelding, verplaatsen ze een vizier met de pijltjestoetsen (met Shift gaat het sneller) en plaatsen ze een punt met Enter of Spatie. Onder de afbeelding staan de geplaatste punten, elk met een knop om het te verwijderen, en schermlezers lezen de positie van het vizier voor als percentage van de afbeelding.
+
 ## Nakijken
 
 Wordt automatisch nagekeken: het antwoord is goed als geen enkel punt buiten een gebied valt, en de punten evenveel verschillende gebieden raken als het aantal punten dat de leerling mag plaatsen. Met één punt en meerdere gebieden is elk van de gebieden goed; zonder limiet moet elk gebied een punt hebben.
@@ -18,7 +20,7 @@ Wordt automatisch nagekeken: het antwoord is goed als geen enkel punt buiten een
 
 | Instelling             | Beschrijving                                                                                                                                                           |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Afbeelding             | De afbeelding waarop leerlingen klikken.                                                                                                                               |
+| Afbeelding             | De afbeelding waarop leerlingen klikken. Ga erop staan met de muis om een beschrijving toe te voegen, die schermlezers voorlezen in plaats van de afbeelding.          |
 | Juiste gebieden        | Cirkels (of, bij een QTI-import, rechthoeken) die leerlingen moeten aanklikken. Klik op de afbeelding om er een toe te voegen, en op een gebied om het te verwijderen. |
 | Maximaal aantal punten | Hoeveel punten een leerling maximaal mag plaatsen, 0 voor geen limiet.                                                                                                 |
 

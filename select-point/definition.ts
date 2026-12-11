@@ -39,6 +39,14 @@ coordinates of the \`width\` and \`height\` settings (or the image's own size), 
       required: true,
     },
     {
+      id: "imageDescription",
+      type: "string",
+      name: "Image description",
+      description:
+        "Optional text alternative for the image, read out by screen readers. It should not give away the answer.",
+      hidden: true,
+    },
+    {
       id: "width",
       type: "number",
       name: "Width",
@@ -129,6 +137,46 @@ coordinates of the \`width\` and \`height\` settings (or the image's own size), 
     "change-image": {
       en: "Change image",
       nl: "Afbeelding wijzigen",
+    },
+    "add-description": {
+      en: "Add description",
+      nl: "Beschrijving toevoegen",
+    },
+    "edit-description": {
+      en: "Edit description",
+      nl: "Beschrijving bewerken",
+    },
+    "image-description": {
+      en: "Image description",
+      nl: "Beschrijving van de afbeelding",
+    },
+    "image-description-help": {
+      en: "Screen readers read this out instead of the image. Don't give away the answer.",
+      nl: "Schermlezers lezen dit voor in plaats van de afbeelding. Verklap het antwoord niet.",
+    },
+    "place-point-instructions": {
+      en: "Use the arrow keys to move the crosshair, and press Enter to place a point. Hold Shift to move faster.",
+      nl: "Gebruik de pijltjestoetsen om het vizier te verplaatsen, en druk op Enter om een punt te plaatsen. Houd Shift ingedrukt om sneller te gaan.",
+    },
+    position: {
+      en: "{{x}}% from the left, {{y}}% from the top",
+      nl: "{{x}}% van links, {{y}}% van boven",
+    },
+    placed: {
+      en: "Point placed at {{x}}% from the left, {{y}}% from the top",
+      nl: "Punt geplaatst op {{x}}% van links, {{y}}% van boven",
+    },
+    "your-points": {
+      en: "Your points",
+      nl: "Jouw punten",
+    },
+    "point-position": {
+      en: "Point {{number}}: {{x}}% from the left, {{y}}% from the top",
+      nl: "Punt {{number}}: {{x}}% van links, {{y}}% van boven",
+    },
+    "remove-point": {
+      en: "Remove point {{number}}",
+      nl: "Punt {{number}} verwijderen",
     },
   },
   // Example question and answer per language, the Dutch merged over the English

@@ -3,7 +3,9 @@ import { useState } from "react";
 import { Button, FrontendQuestionSettingsAreaComponent } from "@examplary/ui";
 import { Loader2Icon, UploadIcon } from "lucide-react";
 
-import { parseAreas, PointImage } from "./shared";
+import { ImageDescriptionButton } from "./image-description-button";
+import { PointImage } from "./point-image";
+import { parseAreas } from "./shared";
 
 const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
   settings,
@@ -26,6 +28,7 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
         width: undefined,
         height: undefined,
         areas: [],
+        imageDescription: undefined,
       });
     } finally {
       setUploading(false);
@@ -41,6 +44,7 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
           <PointImage
             settings={settings}
             areas={areas}
+            alt={settings.imageDescription || t("image")}
             onClick={({ x, y }, width) =>
               setSetting("areas", [
                 ...areas,
@@ -53,7 +57,13 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
                 areas.filter((_, i) => i !== index),
               )
             }
-          />
+          >
+            <ImageDescriptionButton
+              value={settings.imageDescription}
+              onChange={(value) => setSetting("imageDescription", value)}
+              t={t}
+            />
+          </PointImage>
         </>
       )}
       <div>
