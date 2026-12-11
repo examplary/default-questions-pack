@@ -39,13 +39,11 @@ describe("select point assessment by keyboard", () => {
     expect(screen.getByRole("application", { name: "image" })).toBeTruthy();
   });
 
-  it("shows a crosshair in the middle on keyboard focus", () => {
+  it("shows a crosshair on keyboard focus", () => {
     renderAssessment(AssessmentComponent, { settings });
     focusImage();
 
-    expect(screen.getByTestId("crosshair").innerHTML).toContain(
-      'cx="300" cy="250"',
-    );
+    expect(screen.getByTestId("crosshair")).toBeTruthy();
   });
 
   it("shows no crosshair when the image is focused by a click", () => {
@@ -69,7 +67,7 @@ describe("select point assessment by keyboard", () => {
     expect(lastSaved()).toEqual({ value: ["306,310"], completed: true });
   });
 
-  it("places a point with Space", () => {
+  it("starts the crosshair in the middle and places a point with Space", () => {
     const { lastSaved } = renderAssessment(AssessmentComponent, { settings });
     const image = focusImage();
 
@@ -115,6 +113,21 @@ describe("select point assessment by keyboard", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "remove-point" })[0]);
 
     expect(lastSaved()).toEqual({ value: ["450,400"], completed: true });
+  });
+
+  it("moves focus to the previous point when the last one in the list is removed", () => {
+    renderAssessment(AssessmentComponent, {
+      settings,
+      answer: { value: ["150,100", "450,400"] },
+    });
+    const [first, second] = screen.getAllByRole("button", {
+      name: "remove-point",
+    });
+
+    second.focus();
+    fireEvent.click(second);
+
+    expect(document.activeElement).toBe(first);
   });
 
   it("moves focus back to the image when the last point is removed", () => {
