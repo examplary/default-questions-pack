@@ -112,7 +112,7 @@ describe("picture choice settings", () => {
     expect(current.settings.correctAnswer).toBe("opt_b");
   });
 
-  it("keeps URL options as URLs, which older tabs can read", async () => {
+  it("gives URL options IDs when they're edited", async () => {
     const current = renderSettingsArea({
       options: served.options,
       correctAnswer: "https://x.test/b.jpg",
@@ -120,12 +120,14 @@ describe("picture choice settings", () => {
 
     fireEvent.click(screen.getByText("upload-image"));
 
-    await waitFor(() =>
-      expect(current.settings).toEqual({
-        options: [...served.options, "https://x.test/new.jpg"],
-        correctAnswer: "https://x.test/b.jpg",
-      }),
-    );
+    await waitFor(() => expect(current.settings.options).toHaveLength(3));
+    const { options, correctAnswer } = current.settings;
+    expect(options.map((option: any) => option.url)).toEqual([
+      ...served.options,
+      "https://x.test/new.jpg",
+    ]);
+    expect(new Set(options.map((option: any) => option.id)).size).toBe(3);
+    expect(correctAnswer).toBe(options[1].id);
   });
 
   it("gives an option added to keyed options its own ID", async () => {

@@ -40,13 +40,9 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
   const [uploading, setUploading] = useState<string | null>(null);
 
   const correctAnswers = [settings.correctAnswer || []].flat();
-  // A question stored as URL strings stays that way: editor tabs left open from
-  // a release that can't read `{ id, url }` options may still load it
-  const keyed = (settings.options || []).some(
-    (option: unknown) => typeof option !== "string",
-  );
+  // Options without an ID yet (the ID read is the URL) get one when saved
   const options = readOptions(settings).map(({ id, url }) => ({
-    id: keyed && id === url ? newOptionId() : id,
+    id: id === url ? newOptionId() : id,
     url,
     correct: correctAnswers.includes(id) || correctAnswers.includes(url),
   }));
@@ -55,8 +51,8 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
     const correct = newOptions.find((option) => option.correct);
 
     setMultipleSettings({
-      options: newOptions.map(({ id, url }) => (keyed ? { id, url } : url)),
-      correctAnswer: (correct ?? newOptions[0])?.[keyed ? "id" : "url"],
+      options: newOptions.map(({ id, url }) => ({ id, url })),
+      correctAnswer: (correct ?? newOptions[0])?.id,
     });
   };
 
@@ -68,8 +64,7 @@ const SettingsAreaComponent: FrontendQuestionSettingsAreaComponent = ({
 
       const newOptions = [...options];
       if (index === options.length) {
-        const id = keyed ? newOptionId() : file.url;
-        newOptions.push({ id, url: file.url, correct: false });
+        newOptions.push({ id: newOptionId(), url: file.url, correct: false });
       } else {
         newOptions[index] = { ...newOptions[index], url: file.url };
       }
