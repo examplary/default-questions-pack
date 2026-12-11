@@ -313,6 +313,8 @@ Return only the string array. Do not include explanations, JSON objects, token t
   readme: {
     en: "./sentence-analysis/README.md",
     nl: "./sentence-analysis/README.nl.md",
+    de: "./sentence-analysis/README.de.md",
+    es: "./sentence-analysis/README.es.md",
   },
   previewImage: {
     en: "./sentence-analysis/preview.png",
