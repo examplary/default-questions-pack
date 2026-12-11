@@ -89,16 +89,31 @@ describe("select point assessment by keyboard", () => {
     expect(lastSaved()?.value).toEqual(["0,0"]);
   });
 
-  it("announces where the crosshair is", () => {
-    const { container } = renderAssessment(AssessmentComponent, { settings });
+  it("announces where the crosshair is, and lists points by position", () => {
+    const Component = AssessmentComponent as any;
+    // Shows the interpolation values, which the shared harness drops
+    const t = (key: string, options?: object) =>
+      options ? `${key} ${JSON.stringify(options)}` : key;
+    const { container } = render(
+      <Component
+        question={{ settings }}
+        answer={{ value: ["150,100"] }}
+        saveAnswer={async () => {}}
+        t={t}
+      />,
+    );
     const image = focusImage();
     const liveRegion = container.querySelector("[aria-live]")!;
 
     fireEvent.keyDown(image, { key: "ArrowRight", shiftKey: true });
-    expect(liveRegion.textContent).toBe("position");
+    expect(liveRegion.textContent).toBe('position {"x":60,"y":50}');
 
     fireEvent.keyDown(image, { key: "Enter" });
-    expect(liveRegion.textContent).toBe("placed");
+    expect(liveRegion.textContent).toBe('placed {"x":60,"y":50}');
+
+    expect(screen.getByRole("listitem").textContent).toBe(
+      'point-position {"number":1,"x":25,"y":20}',
+    );
   });
 
   it("lists placed points with a button to remove each", () => {
