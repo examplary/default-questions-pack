@@ -27,8 +27,8 @@ const pictureChoice = new QuestionType({
   timeEstimateMinutes: 2,
   index: 300,
   scanning: {
-    instructions: `The answer should be a single string: one of the image URLs from the \`options\` setting, copied exactly.
-The printed sheet labels the pictures with letters, so the student will usually mark a letter: 'A' for the first option (index 0), 'B' for the second (index 1), etc. Convert that letter to the corresponding option URL. If the answer is not a letter that corresponds to one of the options, leave it as is.
+    instructions: `The answer should be a single string: the ID of one of the options, copied exactly from the \`optionIds\` setting. If there is no \`optionIds\` setting, use the image URL from the \`options\` setting instead.
+The printed sheet labels the pictures with letters, so the student will usually mark a letter: 'A' for the first option (index 0), 'B' for the second (index 1), etc. Convert that letter to the ID (or URL) at the same index. If the answer is not a letter that corresponds to one of the options, leave it as is.
 `,
   },
   settings: [
@@ -37,7 +37,7 @@ The printed sheet labels the pictures with letters, so the student will usually 
       type: "string-array",
       name: "Picture choice answer options",
       description:
-        "An array of image URL strings that represent the choices to the student.",
+        "The choices shown to the student, each an object with a unique `id` and the image `url`. A plain image URL string is accepted too.",
       hidden: true,
       required: true,
     },
@@ -46,13 +46,18 @@ The printed sheet labels the pictures with letters, so the student will usually 
       type: "string",
       name: "Correct answer",
       description:
-        "The correct answer. Must be an exact copy of one of the image URLs in `options`.",
+        "The `id` of the correct option. For options that are plain image URL strings, an exact copy of one of them.",
       hidden: true,
       required: true,
     },
   ],
   responseProcessing: {
-    condition: `=$.answer.value = $.question.settings.correctAnswer
+    // A previous release's player answers with the image URL
+    condition: `=(
+  $correct := $.question.settings.correctAnswer;
+  $answer := $.answer.value;
+  $answer = $correct or $.question.settings.options[url = $answer].id = $correct
+)
 `,
     testCases: [
       {
@@ -79,6 +84,66 @@ The printed sheet labels the pictures with letters, so the student will usually 
         },
         expectedOutcome: false,
       },
+      {
+        question: {
+          settings: {
+            options: [
+              { id: "opt_a", url: "https://x.test/a.jpg" },
+              { id: "opt_b", url: "https://x.test/b.jpg" },
+            ],
+            correctAnswer: "opt_b",
+          },
+        },
+        answer: {
+          value: "opt_b",
+        },
+        expectedOutcome: true,
+      },
+      {
+        question: {
+          settings: {
+            options: [
+              { id: "opt_a", url: "https://x.test/a.jpg" },
+              { id: "opt_b", url: "https://x.test/b.jpg" },
+            ],
+            correctAnswer: "opt_b",
+          },
+        },
+        answer: {
+          value: "opt_a",
+        },
+        expectedOutcome: false,
+      },
+      {
+        question: {
+          settings: {
+            options: [
+              { id: "opt_a", url: "https://x.test/a.jpg" },
+              { id: "opt_b", url: "https://x.test/b.jpg" },
+            ],
+            correctAnswer: "opt_b",
+          },
+        },
+        answer: {
+          value: "https://x.test/b.jpg",
+        },
+        expectedOutcome: true,
+      },
+      {
+        question: {
+          settings: {
+            options: [
+              { id: "opt_a", url: "https://x.test/a.jpg" },
+              { id: "opt_b", url: "https://x.test/b.jpg" },
+            ],
+            correctAnswer: "opt_b",
+          },
+        },
+        answer: {
+          value: "https://x.test/a.jpg",
+        },
+        expectedOutcome: false,
+      },
     ],
   },
   export: {
@@ -87,8 +152,14 @@ The printed sheet labels the pictures with letters, so the student will usually 
         type: "ChoiceInteraction",
         options: {
           shuffle: "=$.question.settings.shuffleAnswers",
-          choices:
-            "=$map($.question.settings.options, function($option, $index) { { 'identifier': $option, 'content': '<img src=\"' & $replace($option, '\"', '&quot;') & '\" />' } })",
+          choices: `=$map($.question.settings.options, function($option) {(
+  $isUrl := $type($option) = 'string';
+  $url := $isUrl ? $option : $option.url;
+  {
+    'identifier': $isUrl ? $option : $option.id,
+    'content': '<img src="' & $replace($url, '"', '&quot;') & '" />'
+  }
+)})`,
           minChoices: 1,
           maxChoices: 1,
         },

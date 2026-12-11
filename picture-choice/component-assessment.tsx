@@ -4,32 +4,34 @@ import {
   FrontendAssessmentComponent,
 } from "@examplary/ui";
 
+import { findOption, readOptions } from "./options";
+
 const AssessmentComponent: FrontendAssessmentComponent = ({
   question,
   answer,
   saveAnswer,
 }) => {
-  const options = (question.settings.options || []).filter(Boolean);
+  const options = readOptions(question.settings);
 
   return (
     <RadioGroup
-      value={(answer?.value as string) || ""}
+      value={findOption(options, answer?.value)?.id ?? ""}
       onValueChange={(value) => saveAnswer({ value, completed: true })}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
         {options.map((option, index) => (
           <label
-            key={index}
+            key={option.id}
             className="flex flex-col gap-2 cursor-pointer group"
           >
             <div className="relative">
               <img
-                src={option}
+                src={option.url}
                 alt={`Option ${index + 1}`}
                 className="w-full max-w-sm max-h-64 object-contain rounded-md border border-border transition"
               />
               <RadioGroupItem
-                value={option}
+                value={option.id}
                 className="absolute top-2 left-2 bg-white/90"
               />
             </div>

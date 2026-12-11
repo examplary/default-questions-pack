@@ -63,7 +63,7 @@ describe("validateQuestion", () => {
   it("needs a correct answer", () => {
     expect(validate({ options })).toEqual({
       valid: false,
-      error: "The correct answer needs to be set, as a single image URL.",
+      error: "The correct answer needs to be set, as a single option.",
     });
   });
 
@@ -73,7 +73,34 @@ describe("validateQuestion", () => {
     ).toEqual({
       valid: false,
       error:
-        'The correct answer "https://x.test/c.jpg" is not exactly one of the image URLs in the options.',
+        'The correct answer "https://x.test/c.jpg" is not one of the options.',
     });
+  });
+
+  const keyed = [
+    { id: "opt_a", url: options[0] },
+    { id: "opt_b", url: "media://media_b" },
+  ];
+
+  it("accepts options with IDs and the ID of the correct one", () => {
+    expect(validate({ options: keyed, correctAnswer: "opt_b" })).toEqual({
+      valid: true,
+    });
+  });
+
+  it("rejects a correct answer that is no option's ID", () => {
+    expect(validate({ options: keyed, correctAnswer: "opt_c" })).toEqual({
+      valid: false,
+      error: 'The correct answer "opt_c" is not one of the options.',
+    });
+  });
+
+  it("rejects options that share an ID", () => {
+    expect(
+      validate({
+        options: [keyed[0], { ...keyed[1], id: "opt_a" }],
+        correctAnswer: "opt_a",
+      }),
+    ).toEqual({ valid: false, error: "All options need to be unique." });
   });
 });

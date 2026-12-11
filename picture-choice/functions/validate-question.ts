@@ -16,7 +16,7 @@ const invalid = (error: string): ValidateQuestionResult => ({
 });
 
 const isImageUrl = (value: string) => {
-  if (/^data:image\/[^,]+,/i.test(value)) {
+  if (/^(data:image\/[^,]+,|media:\/\/)/i.test(value)) {
     return true;
   }
 
@@ -37,26 +37,34 @@ export default function validateQuestion(input: {
   if (!Array.isArray(options) || options.length < 2) {
     return invalid("There need to be at least two options.");
   }
+  // Options are `{ id, url }` objects, or image URLs
+  const parsed = options.map((option) =>
+    typeof option === "string"
+      ? { id: option, url: option }
+      : { id: option?.id, url: option?.url },
+  );
+
   if (
-    options.some(
-      (option) =>
-        typeof option !== "string" || !option.trim() || !isImageUrl(option),
+    parsed.some(
+      ({ id, url }) =>
+        !id || typeof url !== "string" || !url.trim() || !isImageUrl(url),
     )
   ) {
     return invalid("Every option needs to be a non-empty image URL.");
   }
-  if (new Set(options).size !== options.length) {
+  if (
+    new Set(parsed.map(({ id }) => id)).size !== parsed.length ||
+    new Set(parsed.map(({ url }) => url)).size !== parsed.length
+  ) {
     return invalid("All options need to be unique.");
   }
 
   if (typeof correctAnswer !== "string" || !correctAnswer) {
-    return invalid(
-      "The correct answer needs to be set, as a single image URL.",
-    );
+    return invalid("The correct answer needs to be set, as a single option.");
   }
-  if (!options.includes(correctAnswer)) {
+  if (!parsed.some(({ id }) => id === correctAnswer)) {
     return invalid(
-      `The correct answer "${correctAnswer}" is not exactly one of the image URLs in the options.`,
+      `The correct answer "${correctAnswer}" is not one of the options.`,
     );
   }
 
