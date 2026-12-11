@@ -7,10 +7,14 @@ const trueFalse = new QuestionType({
   name: {
     en: "True/false",
     nl: "Waar/onwaar",
+    de: "Richtig/Falsch",
+    es: "Verdadero/falso",
   },
   description: {
     en: "A question that requires students to choose between true or false.",
     nl: "Een ja/nee-vraag met twee mogelijke antwoorden.",
+    de: "Eine Frage, bei der Lernende zwischen richtig und falsch wählen müssen.",
+    es: "Una pregunta en la que el estudiante debe elegir entre verdadero y falso.",
   },
   icon: "./true-false/icon.svg",
   components: {
@@ -37,6 +41,8 @@ If the student specifies just the letter 'A', that means true, or 'B' for false.
       name: {
         en: "Correct answer",
         nl: "Juiste antwoord",
+        de: "Richtige Antwort",
+        es: "Respuesta correcta",
       },
       type: "enum",
       required: true,
@@ -48,6 +54,8 @@ If the student specifies just the letter 'A', that means true, or 'B' for false.
           label: {
             en: "True",
             nl: "Waar",
+            de: "Richtig",
+            es: "Verdadero",
           },
         },
         {
@@ -55,6 +63,8 @@ If the student specifies just the letter 'A', that means true, or 'B' for false.
           label: {
             en: "False",
             nl: "Onwaar",
+            de: "Falsch",
+            es: "Falso",
           },
         },
       ],
@@ -135,10 +145,14 @@ If the student specifies just the letter 'A', that means true, or 'B' for false.
     true: {
       en: "True",
       nl: "Waar",
+      de: "Richtig",
+      es: "Verdadero",
     },
     false: {
       en: "False",
       nl: "Onwaar",
+      de: "Falsch",
+      es: "Falso",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -160,9 +174,28 @@ If the student specifies just the letter 'A', that means true, or 'B' for false.
             "De Chinese Muur is met het blote oog vanuit de ruimte te zien.",
         },
       },
+      de: {
+        question: {
+          title: "Die Chinesische Mauer",
+          description:
+            "Die Chinesische Mauer ist mit bloßem Auge aus dem All zu sehen.",
+        },
+      },
+      es: {
+        question: {
+          title: "La Gran Muralla china",
+          description:
+            "La Gran Muralla china se puede ver a simple vista desde el espacio.",
+        },
+      },
     },
   },
-  readme: { en: "./true-false/README.md", nl: "./true-false/README.nl.md" },
+  readme: {
+    en: "./true-false/README.md",
+    nl: "./true-false/README.nl.md",
+    de: "./true-false/README.de.md",
+    es: "./true-false/README.es.md",
+  },
   previewImage: {
     en: "./true-false/preview.png",
     nl: "./true-false/preview.nl.png",

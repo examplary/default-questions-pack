@@ -7,10 +7,14 @@ export default new QuestionType({
   name: {
     en: "Sentence analysis",
     nl: "Zin ontleden",
+    de: "Satzanalyse",
+    es: "Análisis sintáctico",
   },
   description: {
     en: "Let students split a Dutch sentence into sentence parts, label each part, and mark the finite verb.",
     nl: "Laat leerlingen een Nederlandse zin in zinsdelen verdelen, elk zinsdeel benoemen en de persoonsvorm markeren.",
+    de: "Lassen Sie Lernende einen niederländischen Satz in Satzglieder zerlegen, jedes Satzglied benennen und das finite Verb markieren.",
+    es: "Haz que los estudiantes dividan una oración en neerlandés en partes, nombren cada parte y marquen el verbo conjugado.",
   },
   icon: "./sentence-analysis/icon.svg",
   components: {
@@ -79,6 +83,8 @@ Return only the string array. Do not include explanations, JSON objects, token t
       name: {
         en: "Sentence",
         nl: "Zin",
+        de: "Satz",
+        es: "Oración",
       },
       description: "The single Dutch sentence the student should analyse.",
       hidden: true,
@@ -90,6 +96,8 @@ Return only the string array. Do not include explanations, JSON objects, token t
       name: {
         en: "Enabled labels",
         nl: "Beschikbare zinsdelen",
+        de: "Verfügbare Labels",
+        es: "Etiquetas disponibles",
       },
       description:
         "Array of zinsdeel codes the student may choose from. Use only OW, WG, NG, LV, MV, VV, BWB, BVB, DB, VW.",
@@ -103,6 +111,8 @@ Return only the string array. Do not include explanations, JSON objects, token t
       name: {
         en: "Mark finite verb",
         nl: "Persoonsvorm markeren",
+        de: "Finites Verb markieren",
+        es: "Marcar el verbo conjugado",
       },
       description: "Whether the student must underline the persoonsvorm.",
       default: true,
@@ -113,6 +123,8 @@ Return only the string array. Do not include explanations, JSON objects, token t
       name: {
         en: "Model answer",
         nl: "Modelantwoord",
+        de: "Musterlösung",
+        es: "Respuesta modelo",
       },
       description:
         "SentenceParse JSON containing tokens, ordered gapless segments, labels, and persoonsvorm. This field is hidden from the student-facing front-end.",
@@ -135,86 +147,128 @@ Return only the string array. Do not include explanations, JSON objects, token t
     sentence: {
       en: "Sentence to analyze",
       nl: "Zin om te ontleden",
+      de: "Zu analysierender Satz",
+      es: "Oración para analizar",
     },
     "sentence-placeholder": {
       en: "The quick fox jumps over the lazy dog.",
       nl: "De snelle vos springt over de luie hond.",
+      de: "Der schnelle Fuchs springt über den faulen Hund.",
+      es: "El zorro rápido salta sobre el perro perezoso.",
     },
     "enabled-labels": {
       en: "Labels students can choose",
       nl: "Zinsdelen die leerlingen kunnen kiezen",
+      de: "Labels, die Lernende auswählen können",
+      es: "Etiquetas que los estudiantes pueden elegir",
     },
     "require-pv": {
       en: "Student must mark the persoonsvorm",
       nl: "Leerling moet de persoonsvorm markeren",
+      de: "Lernende müssen das finite Verb markieren",
+      es: "El estudiante debe marcar el verbo conjugado",
     },
     "model-answer": {
       en: "Model answer",
       nl: "Modelantwoord",
+      de: "Musterlösung",
+      es: "Respuesta modelo",
     },
     "reset-parse": {
       en: "Reset",
       nl: "Reset",
+      de: "Zurücksetzen",
+      es: "Restablecer",
     },
     "ai-parse": {
       en: "Analyse with AI",
       nl: "Ontleed met AI",
+      de: "Mit KI analysieren",
+      es: "Analizar con IA",
     },
     "ai-working": {
       en: "Analysing...",
       nl: "Bezig met ontleden...",
+      de: "Wird analysiert...",
+      es: "Analizando...",
     },
     "assessment-help": {
       en: "Click to split segments, then select a label for each segment.",
       nl: "Klik om zinsdelen te splitsen, en selecteer daarna een label voor elk segment.",
+      de: "Klicke, um Satzglieder zu trennen, und wähle dann für jedes Satzglied ein Label aus.",
+      es: "Haz clic para dividir los segmentos y luego selecciona una etiqueta para cada segmento.",
     },
     "no-label": {
       en: "No label",
       nl: "Geen label",
+      de: "Kein Label",
+      es: "Sin etiqueta",
     },
     "toggle-boundary": {
       en: "Split or merge here",
       nl: "Hier splitsen of samenvoegen",
+      de: "Hier trennen oder verbinden",
+      es: "Dividir o unir aquí",
     },
     "split-boundary": {
       en: "Split",
       nl: "Splits",
+      de: "Trennen",
+      es: "Dividir",
     },
     "merge-boundary": {
       en: "Merge",
       nl: "Samenvoegen",
+      de: "Verbinden",
+      es: "Unir",
     },
     "toggle-pv": {
       en: "Mark as finite verb",
       nl: "Markeer als persoonsvorm",
+      de: "Als finites Verb markieren",
+      es: "Marcar como verbo conjugado",
     },
     "pv-help": {
       en: "Click the finite verb to underline it.",
       nl: "Klik op de persoonsvorm om die te onderstrepen.",
+      de: "Klicke auf das finite Verb, um es zu unterstreichen.",
+      es: "Haz clic en el verbo conjugado para subrayarlo.",
     },
     persoonsvorm: {
       en: "Finite verb",
       nl: "Persoonsvorm",
+      de: "Finites Verb",
+      es: "Verbo conjugado",
     },
     "no-pv": {
       en: "not marked",
       nl: "niet gemarkeerd",
+      de: "nicht markiert",
+      es: "sin marcar",
     },
     "correct-label": {
       en: "Correct label",
       nl: "Juist label",
+      de: "Richtiges Label",
+      es: "Etiqueta correcta",
     },
     "correct-pv": {
       en: "Correct finite verb",
       nl: "Juiste persoonsvorm",
+      de: "Richtiges finites Verb",
+      es: "Verbo conjugado correcto",
     },
     "missing-sentence": {
       en: "Add a sentence before students can answer this question.",
       nl: "Voeg een zin toe voordat leerlingen deze vraag kunnen beantwoorden.",
+      de: "Fügen Sie einen Satz hinzu, bevor Lernende diese Frage beantworten können.",
+      es: "Añade una oración antes de que los estudiantes puedan responder esta pregunta.",
     },
     "print-instructions": {
       en: "Split the sentence into sentence parts, label each part, and underline the finite verb.",
       nl: "Verdeel de zin in zinsdelen, benoem elk zinsdeel en onderstreep de persoonsvorm.",
+      de: "Teile den Satz in Satzglieder, benenne jedes Satzglied und unterstreiche das finite Verb.",
+      es: "Divide la oración en partes, nombra cada parte y subraya el verbo conjugado.",
     },
   },
   // Example question and answer per language, the Dutch merged over the English

@@ -7,10 +7,14 @@ const multipleChoiceMultipleAnswers = new QuestionType({
   name: {
     en: "Checkboxes",
     nl: "Meerdere antwoorden",
+    de: "Mehrfachauswahl",
+    es: "Varias respuestas",
   },
   description: {
     en: "A question where students can select multiple correct answers from the available options.",
     nl: "Een vraag waarbij studenten meerdere juiste antwoorden kunnen selecteren uit de beschikbare opties.",
+    de: "Eine Frage, bei der Lernende mehrere richtige Antworten aus den verfügbaren Optionen auswählen können.",
+    es: "Una pregunta en la que los estudiantes pueden seleccionar varias respuestas correctas entre las opciones disponibles.",
   },
   icon: "./multiple-choice-multiple-answers/icon.svg",
   components: {
@@ -69,6 +73,8 @@ The student might instead use letters to specify their answer, eg. 'A' for the f
       name: {
         en: "Shuffle answer options",
         nl: "Willekeurige volgorde",
+        de: "Zufällige Reihenfolge",
+        es: "Orden aleatorio",
       },
       description:
         "Whether to show the answer options in random order each time.",
@@ -165,26 +171,38 @@ The student might instead use letters to specify their answer, eg. 'A' for the f
     "option-placeholder": {
       en: "Add option...",
       nl: "Optie toevoegen...",
+      de: "Option hinzufügen...",
+      es: "Añadir opción...",
     },
     "option-remove": {
       en: "Remove option",
       nl: "Optie verwijderen",
+      de: "Option entfernen",
+      es: "Eliminar opción",
     },
     "option-feedback": {
       en: "Feedback when chosen",
       nl: "Feedback bij deze keuze",
+      de: "Feedback bei dieser Wahl",
+      es: "Retroalimentación al elegir esta opción",
     },
     "option-feedback-placeholder": {
       en: "Shown to students who pick this option",
       nl: "Getoond aan leerlingen die deze optie kiezen",
+      de: "Wird Schülerinnen und Schülern angezeigt, die diese Option wählen",
+      es: "Se muestra a los estudiantes que eligen esta opción",
     },
     "correct-answer": {
       en: "Correct answer",
       nl: "Correct antwoord",
+      de: "Richtige Antwort",
+      es: "Respuesta correcta",
     },
     options: {
       en: "Answer options",
       nl: "Antwoordopties",
+      de: "Antwortoptionen",
+      es: "Opciones de respuesta",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -210,11 +228,37 @@ The student might instead use letters to specify their answer, eg. 'A' for the f
           settings: { options: ["Helium", "Zuurstof", "Neon", "Stikstof"] },
         },
       },
+      de: {
+        question: {
+          title: "Edelgase",
+          description:
+            "Welche der folgenden Elemente sind Edelgase? Wähle alle richtigen Antworten aus.",
+          settings: {
+            options: ["Helium", "Sauerstoff", "Neon", "Stickstoff"],
+            correctAnswer: ["Helium", "Neon"],
+          },
+        },
+        answer: { value: ["Helium", "Neon"] },
+      },
+      es: {
+        question: {
+          title: "Gases nobles",
+          description:
+            "¿Cuáles de los siguientes elementos son gases nobles? Selecciona todas las respuestas correctas.",
+          settings: {
+            options: ["Helio", "Oxígeno", "Neón", "Nitrógeno"],
+            correctAnswer: ["Helio", "Neón"],
+          },
+        },
+        answer: { value: ["Helio", "Neón"] },
+      },
     },
   },
   readme: {
     en: "./multiple-choice-multiple-answers/README.md",
     nl: "./multiple-choice-multiple-answers/README.nl.md",
+    de: "./multiple-choice-multiple-answers/README.de.md",
+    es: "./multiple-choice-multiple-answers/README.es.md",
   },
   previewImage: {
     en: "./multiple-choice-multiple-answers/preview.png",

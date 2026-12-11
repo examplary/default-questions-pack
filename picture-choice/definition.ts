@@ -7,10 +7,14 @@ const pictureChoice = new QuestionType({
   name: {
     en: "Picture choice",
     nl: "Afbeeldingskeuze",
+    de: "Bildauswahl",
+    es: "Selección de imagen",
   },
   description: {
     en: "Students select one of a set of images as the correct answer.",
     nl: "Studenten selecteren een van de afbeeldingen als het juiste antwoord.",
+    de: "Lernende wählen eines der Bilder als richtige Antwort aus.",
+    es: "Los estudiantes seleccionan una de las imágenes como respuesta correcta.",
   },
   icon: "./picture-choice/icon.svg",
   components: {
@@ -95,18 +99,26 @@ The printed sheet labels the pictures with letters, so the student will usually 
     "upload-image": {
       en: "Upload image",
       nl: "Afbeelding uploaden",
+      de: "Bild hochladen",
+      es: "Subir imagen",
     },
     "change-image": {
       en: "Change image",
       nl: "Afbeelding wijzigen",
+      de: "Bild ändern",
+      es: "Cambiar imagen",
     },
     "option-remove": {
       en: "Remove option",
       nl: "Optie verwijderen",
+      de: "Option entfernen",
+      es: "Eliminar opción",
     },
     options: {
       en: "Picture options",
       nl: "Afbeeldingsopties",
+      de: "Bildoptionen",
+      es: "Opciones de imagen",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -138,11 +150,25 @@ The printed sheet labels the pictures with letters, so the student will usually 
           description: "Op welke afbeelding staat een driehoek?",
         },
       },
+      de: {
+        question: {
+          title: "Formen",
+          description: "Auf welchem Bild ist ein Dreieck zu sehen?",
+        },
+      },
+      es: {
+        question: {
+          title: "Formas",
+          description: "¿En qué imagen aparece un triángulo?",
+        },
+      },
     },
   },
   readme: {
     en: "./picture-choice/README.md",
     nl: "./picture-choice/README.nl.md",
+    de: "./picture-choice/README.de.md",
+    es: "./picture-choice/README.es.md",
   },
   previewImage: {
     en: "./picture-choice/preview.png",

@@ -5,10 +5,14 @@ export default new QuestionType({
   name: {
     en: "Date or year",
     nl: "Datum of jaar",
+    de: "Datum oder Jahr",
+    es: "Fecha o año",
   },
   description: {
     en: "Ask the student to enter a year (e.g. 1925).",
     nl: "Vraag de leerling om een jaartal in te vullen (bijv. 1925).",
+    de: "Bitten Sie die Schülerinnen und Schüler, ein Jahr einzugeben (z. B. 1925).",
+    es: "Pide a los estudiantes que escriban un año (p. ej., 1925).",
   },
   icon: "./date-year/icon.svg",
   components: {
@@ -40,6 +44,8 @@ If the dateType setting is 'full-date', the answer should be a full date in the 
       name: {
         en: "Date type",
         nl: "Datumtype",
+        de: "Datumstyp",
+        es: "Tipo de fecha",
       },
       description: "The type of date to expect (e.g. year only, full date).",
       type: "enum",
@@ -61,6 +67,8 @@ If the dateType setting is 'full-date', the answer should be a full date in the 
       name: {
         en: "Correct answer",
         nl: "Juiste antwoord",
+        de: "Richtige Antwort",
+        es: "Respuesta correcta",
       },
       description:
         "The correct answer to the question, which can be a year (e.g. 1925) or a full date (e.g. 1925-12-31), based on the dateType setting.",
@@ -153,18 +161,26 @@ If the dateType setting is 'full-date', the answer should be a full date in the 
     "year-only": {
       en: "Year only",
       nl: "Alleen jaar",
+      de: "Nur Jahr",
+      es: "Solo año",
     },
     "full-date": {
       en: "Full date",
       nl: "Volledige datum",
+      de: "Vollständiges Datum",
+      es: "Fecha completa",
     },
     "correct-answer-placeholder": {
       en: "Enter the correct year or date (e.g. 1925 or 1925-12-31)",
       nl: "Vul het juiste jaar of de juiste datum in (bijv. 1925 of 1925-12-31)",
+      de: "Geben Sie das richtige Jahr oder Datum ein (z. B. 1925 oder 1925-12-31)",
+      es: "Introduce el año o la fecha correctos (p. ej., 1925 o 1925-12-31)",
     },
     "correct-answer": {
       en: "Correct answer",
       nl: "Juiste antwoord",
+      de: "Richtige Antwort",
+      es: "Respuesta correcta",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -184,9 +200,26 @@ If the dateType setting is 'full-date', the answer should be a full date in the 
           description: "In welk jaar begon de Franse Revolutie?",
         },
       },
+      de: {
+        question: {
+          title: "Beginn der Französischen Revolution",
+          description: "In welchem Jahr begann die Französische Revolution?",
+        },
+      },
+      es: {
+        question: {
+          title: "Inicio de la Revolución francesa",
+          description: "¿En qué año comenzó la Revolución francesa?",
+        },
+      },
     },
   },
-  readme: { en: "./date-year/README.md", nl: "./date-year/README.nl.md" },
+  readme: {
+    en: "./date-year/README.md",
+    nl: "./date-year/README.nl.md",
+    de: "./date-year/README.de.md",
+    es: "./date-year/README.es.md",
+  },
   previewImage: {
     en: "./date-year/preview.png",
     nl: "./date-year/preview.nl.png",

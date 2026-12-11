@@ -29,6 +29,8 @@ const app = defineApp({
   description: {
     en: "The question types every workspace has",
     nl: "De vraagtypen die elke werkruimte heeft",
+    de: "Die Fragetypen, die jeder Arbeitsbereich hat",
+    es: "Los tipos de pregunta que tiene cada espacio de trabajo",
   },
   readme: "./README.md",
   public: true,

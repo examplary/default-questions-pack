@@ -5,10 +5,14 @@ export default new QuestionType({
   name: {
     en: "Upload file",
     nl: "Upload bestand",
+    de: "Datei hochladen",
+    es: "Subir archivo",
   },
   description: {
     en: "Requires student to upload a file.",
     nl: "Vraagt de student om een bestand te uploaden.",
+    de: "Lernende müssen eine Datei hochladen.",
+    es: "El estudiante debe subir un archivo.",
   },
   icon: "./upload-file/icon.svg",
   components: {
@@ -32,6 +36,8 @@ export default new QuestionType({
       name: {
         en: "Accepted file types",
         nl: "Geaccepteerde bestandstypen",
+        de: "Zulässige Dateitypen",
+        es: "Tipos de archivo aceptados",
       },
       description:
         "The types of files that students are allowed to upload. Should be one of the enum values specified below.",
@@ -41,6 +47,8 @@ export default new QuestionType({
           label: {
             en: "All file types",
             nl: "Alle bestandstypen",
+            de: "Alle Dateitypen",
+            es: "Todos los tipos de archivo",
           },
         },
         {
@@ -48,6 +56,8 @@ export default new QuestionType({
           label: {
             en: "Only PDF documents",
             nl: "Alleen PDF-documenten",
+            de: "Nur PDF-Dokumente",
+            es: "Solo documentos PDF",
           },
         },
         {
@@ -56,6 +66,8 @@ export default new QuestionType({
           label: {
             en: "Only Word documents",
             nl: "Alleen Word-documenten",
+            de: "Nur Word-Dokumente",
+            es: "Solo documentos de Word",
           },
         },
         {
@@ -64,6 +76,8 @@ export default new QuestionType({
           label: {
             en: "Only Excel spreadsheets",
             nl: "Alleen Excel-spreadsheets",
+            de: "Nur Excel-Tabellen",
+            es: "Solo hojas de cálculo de Excel",
           },
         },
         {
@@ -72,6 +86,8 @@ export default new QuestionType({
           label: {
             en: "Only PowerPoint presentations",
             nl: "Alleen PowerPoint-presentaties",
+            de: "Nur PowerPoint-Präsentationen",
+            es: "Solo presentaciones de PowerPoint",
           },
         },
         {
@@ -79,6 +95,8 @@ export default new QuestionType({
           label: {
             en: "Only images",
             nl: "Alleen afbeeldingen",
+            de: "Nur Bilder",
+            es: "Solo imágenes",
           },
         },
       ],
@@ -99,14 +117,20 @@ export default new QuestionType({
     "select-file": {
       en: "Select a file",
       nl: "Selecteer een bestand",
+      de: "Datei auswählen",
+      es: "Selecciona un archivo",
     },
     uploading: {
       en: "Uploading...",
       nl: "Uploaden...",
+      de: "Wird hochgeladen...",
+      es: "Subiendo...",
     },
     "remove-file": {
       en: "Remove file",
       nl: "Verwijder bestand",
+      de: "Datei entfernen",
+      es: "Quitar archivo",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -128,9 +152,28 @@ export default new QuestionType({
             "Upload je afgeronde practicumverslag van het titratie-experiment als pdf-bestand.",
         },
       },
+      de: {
+        question: {
+          title: "Laborbericht",
+          description:
+            "Lade deinen fertigen Laborbericht zum Titrationsexperiment als PDF-Datei hoch.",
+        },
+      },
+      es: {
+        question: {
+          title: "Informe de laboratorio",
+          description:
+            "Sube tu informe de laboratorio terminado del experimento de titulación en formato PDF.",
+        },
+      },
     },
   },
-  readme: { en: "./upload-file/README.md", nl: "./upload-file/README.nl.md" },
+  readme: {
+    en: "./upload-file/README.md",
+    nl: "./upload-file/README.nl.md",
+    de: "./upload-file/README.de.md",
+    es: "./upload-file/README.es.md",
+  },
   previewImage: {
     en: "./upload-file/preview.png",
     nl: "./upload-file/preview.nl.png",
