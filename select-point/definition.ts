@@ -7,10 +7,14 @@ export default new QuestionType({
   name: {
     en: "Select point",
     nl: "Punt aanwijzen",
+    de: "Punkt markieren",
+    es: "Señalar un punto",
   },
   description: {
     en: "Students click the right spot on an image, like a place on a map.",
     nl: "Leerlingen klikken op de juiste plek in een afbeelding, zoals een plaats op een kaart.",
+    de: "Lernende klicken auf die richtige Stelle in einem Bild, zum Beispiel auf einen Ort auf einer Karte.",
+    es: "Los estudiantes hacen clic en el lugar correcto de una imagen, como un lugar en un mapa.",
   },
   icon: "./select-point/icon.svg",
   components: {
@@ -98,6 +102,8 @@ coordinates of the \`width\` and \`height\` settings (or the image's own size), 
       name: {
         en: "Maximum number of points",
         nl: "Maximaal aantal punten",
+        de: "Maximale Anzahl an Punkten",
+        es: "Número máximo de puntos",
       },
       description:
         "The number of points a student can place at most, 0 for no limit.",
@@ -125,18 +131,26 @@ coordinates of the \`width\` and \`height\` settings (or the image's own size), 
     image: {
       en: "Image",
       nl: "Afbeelding",
+      de: "Bild",
+      es: "Imagen",
     },
     help: {
       en: "Click the image to add an area students have to click, and click an area to remove it.",
       nl: "Klik op de afbeelding om een gebied toe te voegen waar leerlingen op moeten klikken, en klik op een gebied om het te verwijderen.",
+      de: "Klicken Sie auf das Bild, um einen Bereich hinzuzufügen, auf den Lernende klicken müssen, und klicken Sie auf einen Bereich, um ihn zu entfernen.",
+      es: "Haz clic en la imagen para añadir un área en la que los estudiantes deban hacer clic, y haz clic en un área para quitarla.",
     },
     "upload-image": {
       en: "Upload image",
       nl: "Afbeelding uploaden",
+      de: "Bild hochladen",
+      es: "Subir imagen",
     },
     "change-image": {
       en: "Change image",
       nl: "Afbeelding wijzigen",
+      de: "Bild ändern",
+      es: "Cambiar imagen",
     },
     "add-description": {
       en: "Add description",
@@ -204,9 +218,28 @@ coordinates of the \`width\` and \`height\` settings (or the image's own size), 
             "Klik op het land in Europa met de hoogste bevolkingsdichtheid.",
         },
       },
+      de: {
+        question: {
+          title: "Bevölkerungsdichte",
+          description:
+            "Klicke auf das Land in Europa mit der höchsten Bevölkerungsdichte.",
+        },
+      },
+      es: {
+        question: {
+          title: "Densidad de población",
+          description:
+            "Haz clic en el país de Europa con la mayor densidad de población.",
+        },
+      },
     },
   },
-  readme: { en: "./select-point/README.md", nl: "./select-point/README.nl.md" },
+  readme: {
+    en: "./select-point/README.md",
+    nl: "./select-point/README.nl.md",
+    de: "./select-point/README.de.md",
+    es: "./select-point/README.es.md",
+  },
   previewImage: {
     en: "./select-point/preview.png",
     nl: "./select-point/preview.nl.png",

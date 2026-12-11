@@ -5,10 +5,14 @@ export default new QuestionType({
   name: {
     en: "Formula",
     nl: "Formule",
+    de: "Formel",
+    es: "Fórmula",
   },
   description: {
     en: "A question that requires a mathematical expression as response.",
     nl: "Een vraag die een wiskundige uitdrukking als antwoord vereist.",
+    de: "Eine Frage, deren Antwort ein mathematischer Ausdruck ist.",
+    es: "Una pregunta cuya respuesta es una expresión matemática.",
   },
   icon: "./formula/icon.svg",
   components: {
@@ -37,6 +41,8 @@ export default new QuestionType({
     placeholder: {
       en: "Enter your answer...",
       nl: "Voer je antwoord in...",
+      de: "Gib deine Antwort ein...",
+      es: "Introduce tu respuesta...",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -58,8 +64,27 @@ export default new QuestionType({
             "Los de vergelijking <inline-math>2x + 3 = 7</inline-math> op en vul je eindantwoord in als formule.",
         },
       },
+      de: {
+        question: {
+          title: "Nach x auflösen",
+          description:
+            "Löse die Gleichung <inline-math>2x + 3 = 7</inline-math> und gib dein Endergebnis als Formel ein.",
+        },
+      },
+      es: {
+        question: {
+          title: "Despejar x",
+          description:
+            "Resuelve la ecuación <inline-math>2x + 3 = 7</inline-math> e introduce tu respuesta final como fórmula.",
+        },
+      },
     },
   },
-  readme: { en: "./formula/README.md", nl: "./formula/README.nl.md" },
+  readme: {
+    en: "./formula/README.md",
+    nl: "./formula/README.nl.md",
+    de: "./formula/README.de.md",
+    es: "./formula/README.es.md",
+  },
   previewImage: { en: "./formula/preview.png", nl: "./formula/preview.nl.png" },
 });

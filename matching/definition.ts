@@ -5,10 +5,14 @@ export default new QuestionType({
   name: {
     en: "Matching",
     nl: "Combinaties",
+    de: "Zuordnung",
+    es: "Relacionar",
   },
   description: {
     en: "Match the correct items with their pairs from two lists.",
     nl: "Koppel de juiste items aan hun tegenhangers uit twee lijsten.",
+    de: "Ordnen Sie die richtigen Elemente ihren Gegenstücken aus zwei Listen zu.",
+    es: "Relaciona los elementos correctos con su pareja de dos listas.",
   },
   icon: "./matching/icon.svg",
   components: {
@@ -87,6 +91,8 @@ Only do this if the answer is in the format of numbers and letters that correspo
       name: {
         en: "Layout",
         nl: "Layout",
+        de: "Layout",
+        es: "Disposición",
       },
       description:
         "The layout to use for displaying the matching question. `vertical` displays the items in two vertical columns, while `horizontal` displays them in two horizontal rows. Don't use horizontal if there are more than 3 items.",
@@ -96,6 +102,8 @@ Only do this if the answer is in the format of numbers and letters that correspo
           label: {
             en: "Vertical",
             nl: "Verticaal",
+            de: "Vertikal",
+            es: "Vertical",
           },
         },
         {
@@ -103,6 +111,8 @@ Only do this if the answer is in the format of numbers and letters that correspo
           label: {
             en: "Horizontal",
             nl: "Horizontaal",
+            de: "Horizontal",
+            es: "Horizontal",
           },
         },
       ],
@@ -114,6 +124,8 @@ Only do this if the answer is in the format of numbers and letters that correspo
       name: {
         en: "Shuffle options",
         nl: "Willekeurige volgorde",
+        de: "Optionen mischen",
+        es: "Mezclar opciones",
       },
       description:
         "Whether to show the options in a random order to the student during digital assessments. If disabled, the options in both columns are shown in alphabetical order. Printed sheets always show the items in the order of the settings.",
@@ -242,46 +254,68 @@ Only do this if the answer is in the format of numbers and letters that correspo
     pairs: {
       en: "Pairs",
       nl: "Paren",
+      de: "Paare",
+      es: "Parejas",
     },
     "left-column": {
       en: "Left column",
       nl: "Linker kolom",
+      de: "Linke Spalte",
+      es: "Columna izquierda",
     },
     "right-column": {
       en: "Right column",
       nl: "Rechter kolom",
+      de: "Rechte Spalte",
+      es: "Columna derecha",
     },
     "top-row": {
       en: "Top row",
       nl: "Bovenste rij",
+      de: "Obere Zeile",
+      es: "Fila superior",
     },
     "bottom-row": {
       en: "Bottom row",
       nl: "Onderste rij",
+      de: "Untere Zeile",
+      es: "Fila inferior",
     },
     "help-vertical": {
       en: "Add the correct combinations. The student will see the left column items, and must match them with the right column items.",
       nl: "Voeg de juiste combinaties toe. De leerling ziet de items in de linker kolom en moet ze koppelen aan de items in de rechter kolom.",
+      de: "Fügen Sie die richtigen Zuordnungen hinzu. Die Lernenden sehen die Elemente der linken Spalte und müssen sie den Elementen der rechten Spalte zuordnen.",
+      es: "Añade las combinaciones correctas. El estudiante verá los elementos de la columna izquierda y deberá relacionarlos con los de la columna derecha.",
     },
     "help-horizontal": {
       en: "Add the correct combinations. The student will see the top row items, and must match them with the bottom row items.",
       nl: "Voeg de juiste combinaties toe. De leerling ziet de items in de bovenste rij en moet ze koppelen aan de items in de onderste rij.",
+      de: "Fügen Sie die richtigen Zuordnungen hinzu. Die Lernenden sehen die Elemente der oberen Zeile und müssen sie den Elementen der unteren Zeile zuordnen.",
+      es: "Añade las combinaciones correctas. El estudiante verá los elementos de la fila superior y deberá relacionarlos con los de la fila inferior.",
     },
     "placeholder-item": {
       en: "Shown item...",
       nl: "Getoond item...",
+      de: "Angezeigtes Element...",
+      es: "Elemento mostrado...",
     },
     "placeholder-answer": {
       en: "Add an item...",
       nl: "Voeg een item toe...",
+      de: "Element hinzufügen...",
+      es: "Añade un elemento...",
     },
     "drag-options": {
       en: "Drag these items to the correct matches.",
       nl: "Sleep deze items naar de juiste combinaties.",
+      de: "Ziehe diese Elemente zu den richtigen Zuordnungen.",
+      es: "Arrastra estos elementos a las combinaciones correctas.",
     },
     "possible-answers": {
       en: "Possible answers:",
       nl: "Mogelijke antwoorden:",
+      de: "Mögliche Antworten:",
+      es: "Respuestas posibles:",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -319,9 +353,44 @@ Only do this if the answer is in the format of numbers and letters that correspo
         },
         answer: { value: ["Appel = Rood"] },
       },
+      de: {
+        question: {
+          title: "Ordne das Obst der Farbe zu",
+          description:
+            "Verbinde jede Obstsorte links mit der passenden Farbe rechts.",
+          settings: {
+            left: ["Apfel", "Banane", "Trauben"],
+            right: ["Gelb", "Lila", "Rot"],
+            correctAnswer: ["Apfel = Rot", "Banane = Gelb", "Trauben = Lila"],
+          },
+        },
+        answer: { value: ["Apfel = Rot"] },
+      },
+      es: {
+        question: {
+          title: "Relaciona la fruta con su color",
+          description:
+            "Une cada fruta de la izquierda con su color de la derecha.",
+          settings: {
+            left: ["Manzana", "Banana", "Uvas"],
+            right: ["Amarillo", "Morado", "Rojo"],
+            correctAnswer: [
+              "Manzana = Rojo",
+              "Banana = Amarillo",
+              "Uvas = Morado",
+            ],
+          },
+        },
+        answer: { value: ["Manzana = Rojo"] },
+      },
     },
   },
-  readme: { en: "./matching/README.md", nl: "./matching/README.nl.md" },
+  readme: {
+    en: "./matching/README.md",
+    nl: "./matching/README.nl.md",
+    de: "./matching/README.de.md",
+    es: "./matching/README.es.md",
+  },
   previewImage: {
     en: "./matching/preview.png",
     nl: "./matching/preview.nl.png",

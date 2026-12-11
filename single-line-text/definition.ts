@@ -5,10 +5,14 @@ export default new QuestionType({
   name: {
     en: "Short answer",
     nl: "Kort antwoord",
+    de: "Kurze Antwort",
+    es: "Respuesta corta",
   },
   description: {
     en: "A question that requires a short text response.",
     nl: "Een vraag die een kort tekstantwoord vereist.",
+    de: "Eine Frage, die eine kurze Textantwort erfordert.",
+    es: "Una pregunta que requiere una respuesta de texto corta.",
   },
   icon: "./single-line-text/icon.svg",
   components: {
@@ -29,6 +33,8 @@ export default new QuestionType({
       name: {
         en: "Maximum length",
         nl: "Maximale lengte",
+        de: "Maximale Länge",
+        es: "Longitud máxima",
       },
       min: 1,
       max: 1000,
@@ -67,6 +73,8 @@ export default new QuestionType({
     placeholder: {
       en: "Type your answer...",
       nl: "Typ je antwoord...",
+      de: "Gib deine Antwort ein...",
+      es: "Escribe tu respuesta...",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -86,11 +94,25 @@ export default new QuestionType({
           description: "Wat is het scheikundige symbool voor goud?",
         },
       },
+      de: {
+        question: {
+          title: "Chemische Symbole",
+          description: "Wie lautet das chemische Symbol für Gold?",
+        },
+      },
+      es: {
+        question: {
+          title: "Símbolos químicos",
+          description: "¿Cuál es el símbolo químico del oro?",
+        },
+      },
     },
   },
   readme: {
     en: "./single-line-text/README.md",
     nl: "./single-line-text/README.nl.md",
+    de: "./single-line-text/README.de.md",
+    es: "./single-line-text/README.es.md",
   },
   previewImage: {
     en: "./single-line-text/preview.png",

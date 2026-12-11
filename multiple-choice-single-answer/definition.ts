@@ -7,10 +7,14 @@ const multipleChoice = new QuestionType({
   name: {
     en: "Multiple choice",
     nl: "Meerkeuze",
+    de: "Multiple Choice",
+    es: "Opción múltiple",
   },
   description: {
     en: "A question where students select one correct answer from multiple options.",
     nl: "Een vraag waarbij studenten één correct antwoord selecteren uit meerdere opties.",
+    de: "Eine Frage, bei der Lernende aus mehreren Optionen eine richtige Antwort auswählen.",
+    es: "Una pregunta en la que los estudiantes seleccionan una respuesta correcta entre varias opciones.",
   },
   icon: "./multiple-choice-single-answer/icon.svg",
   components: {
@@ -69,6 +73,8 @@ The student might instead use letters to specify their answer, eg. 'A' for the f
       name: {
         en: "Shuffle answer options",
         nl: "Willekeurige volgorde",
+        de: "Zufällige Reihenfolge",
+        es: "Orden aleatorio",
       },
       description:
         "Whether to show the answer options in random order each time.",
@@ -152,26 +158,38 @@ The student might instead use letters to specify their answer, eg. 'A' for the f
     "option-placeholder": {
       en: "Add option...",
       nl: "Optie toevoegen...",
+      de: "Option hinzufügen...",
+      es: "Añadir opción...",
     },
     "option-remove": {
       en: "Remove option",
       nl: "Optie verwijderen",
+      de: "Option entfernen",
+      es: "Eliminar opción",
     },
     "option-feedback": {
       en: "Feedback when chosen",
       nl: "Feedback bij deze keuze",
+      de: "Feedback bei dieser Wahl",
+      es: "Retroalimentación al elegir esta opción",
     },
     "option-feedback-placeholder": {
       en: "Shown to students who pick this option",
       nl: "Getoond aan leerlingen die deze optie kiezen",
+      de: "Wird Schülerinnen und Schülern angezeigt, die diese Option wählen",
+      es: "Se muestra a los estudiantes que eligen esta opción",
     },
     "correct-answer": {
       en: "Correct answer",
       nl: "Correct antwoord",
+      de: "Richtige Antwort",
+      es: "Respuesta correcta",
     },
     options: {
       en: "Answer options",
       nl: "Antwoordopties",
+      de: "Antwortoptionen",
+      es: "Opciones de respuesta",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -194,11 +212,25 @@ The student might instead use letters to specify their answer, eg. 'A' for the f
           description: "Wat is de hoofdstad van Australië?",
         },
       },
+      de: {
+        question: {
+          title: "Hauptstadt von Australien",
+          description: "Wie heißt die Hauptstadt von Australien?",
+        },
+      },
+      es: {
+        question: {
+          title: "Capital de Australia",
+          description: "¿Cuál es la capital de Australia?",
+        },
+      },
     },
   },
   readme: {
     en: "./multiple-choice-single-answer/README.md",
     nl: "./multiple-choice-single-answer/README.nl.md",
+    de: "./multiple-choice-single-answer/README.de.md",
+    es: "./multiple-choice-single-answer/README.es.md",
   },
   previewImage: {
     en: "./multiple-choice-single-answer/preview.png",

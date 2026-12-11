@@ -5,10 +5,14 @@ export default new QuestionType({
   name: {
     en: "Select words",
     nl: "Woorden selecteren",
+    de: "Wörter auswählen",
+    es: "Seleccionar palabras",
   },
   description: {
     en: "Students select the correct words or phrases in a text.",
     nl: "Leerlingen selecteren de juiste woorden of zinsdelen in een tekst.",
+    de: "Lernende wählen die richtigen Wörter oder Wortgruppen in einem Text aus.",
+    es: "Los estudiantes seleccionan las palabras o frases correctas en un texto.",
   },
   icon: "./select-words/icon.svg",
   components: {
@@ -57,6 +61,8 @@ written exactly as between the brackets, e.g. ["sat"].
       name: {
         en: "Show selectable words",
         nl: "Selecteerbare woorden tonen",
+        de: "Auswählbare Wörter anzeigen",
+        es: "Mostrar las palabras seleccionables",
       },
       description:
         "Whether the selectable parts are shown in boxes. When disabled, they read as plain text, so students have to find them themselves.",
@@ -131,22 +137,32 @@ written exactly as between the brackets, e.g. ["sat"].
     text: {
       en: "Text",
       nl: "Tekst",
+      de: "Text",
+      es: "Texto",
     },
     placeholder: {
       en: "The [cat] [sat] on the [mat].",
       nl: "De [kat] [zat] op de [mat].",
+      de: "Die [Katze] [saß] auf der [Matte].",
+      es: "El [gato] [se sentó] en la [alfombra].",
     },
     help: {
       en: "Put each word or phrase students can select in [square brackets].",
       nl: "Zet elk woord of zinsdeel dat leerlingen kunnen selecteren tussen [vierkante haken].",
+      de: "Setzen Sie jedes Wort und jede Wortgruppe, die Lernende auswählen können, in [eckige Klammern].",
+      es: "Pon entre [corchetes] cada palabra o frase que los estudiantes puedan seleccionar.",
     },
     "correct-answer": {
       en: "Correct answer",
       nl: "Juiste antwoord",
+      de: "Richtige Antwort",
+      es: "Respuesta correcta",
     },
     "correct-answer-help": {
       en: "Click the parts students should select.",
       nl: "Klik op de delen die leerlingen moeten selecteren.",
+      de: "Klicken Sie auf die Teile, die Lernende auswählen sollen.",
+      es: "Haz clic en las partes que los estudiantes deben seleccionar.",
     },
   },
   // Example question and answer per language, the Dutch merged over the English
@@ -174,9 +190,36 @@ written exactly as between the brackets, e.g. ["sat"].
         },
         answer: { value: ["controleerde", "verving"] },
       },
+      de: {
+        question: {
+          title: "Verben",
+          description: "Wähle alle Verben im Satz aus.",
+          settings: {
+            text: "<p>Die [Technikerin] [prüfte] das [Gerät] und [ersetzte] den defekten [Sensor].</p>",
+            correctAnswer: ["prüfte", "ersetzte"],
+          },
+        },
+        answer: { value: ["prüfte", "ersetzte"] },
+      },
+      es: {
+        question: {
+          title: "Verbos",
+          description: "Selecciona todos los verbos de la oración.",
+          settings: {
+            text: "<p>La [técnica] [inspeccionó] el [dispositivo] y [reemplazó] el [sensor] dañado.</p>",
+            correctAnswer: ["inspeccionó", "reemplazó"],
+          },
+        },
+        answer: { value: ["inspeccionó", "reemplazó"] },
+      },
     },
   },
-  readme: { en: "./select-words/README.md", nl: "./select-words/README.nl.md" },
+  readme: {
+    en: "./select-words/README.md",
+    nl: "./select-words/README.nl.md",
+    de: "./select-words/README.de.md",
+    es: "./select-words/README.es.md",
+  },
   previewImage: {
     en: "./select-words/preview.png",
     nl: "./select-words/preview.nl.png",

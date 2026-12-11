@@ -186,19 +186,18 @@ describe("instructionsMessages", () => {
 });
 
 describe("personas", () => {
-  it("has a unique id, and both languages, for every persona", () => {
+  it("has a unique id, and every language, for every persona", () => {
     const ids = personas.map((persona) => persona.id);
     expect(new Set(ids).size).toBe(ids.length);
 
     for (const persona of personas) {
-      expect(persona.title.en.length).toBeGreaterThan(0);
-      expect(persona.title.nl.length).toBeGreaterThan(0);
-      expect(persona.systemPrompt.en.length).toBeGreaterThan(50);
-      expect(persona.systemPrompt.nl.length).toBeGreaterThan(50);
+      for (const language of ["en", "nl", "de", "es"] as const) {
+        expect(persona.title[language].length).toBeGreaterThan(0);
+        expect(persona.systemPrompt[language].length).toBeGreaterThan(50);
 
-      // Math has to go through <inline-math>, never through dollar signs
-      expect(persona.systemPrompt.en).not.toContain("$");
-      expect(persona.systemPrompt.nl).not.toContain("$");
+        // Math has to go through <inline-math>, never through dollar signs
+        expect(persona.systemPrompt[language]).not.toContain("$");
+      }
     }
   });
 
@@ -208,10 +207,17 @@ describe("personas", () => {
     expect(getPersona("debater").id).toBe("debater");
   });
 
-  it("picks the Dutch variant for Dutch locales only", () => {
-    const title = { en: "Debater", nl: "Debater NL" };
+  it("picks the variant for the locale's language", () => {
+    const title = {
+      en: "Debater",
+      nl: "Debater NL",
+      de: "Debater DE",
+      es: "Debater ES",
+    };
     expect(localized(title, "nl")).toBe("Debater NL");
     expect(localized(title, "nl-NL")).toBe("Debater NL");
+    expect(localized(title, "de-DE")).toBe("Debater DE");
+    expect(localized(title, "es-ES")).toBe("Debater ES");
     expect(localized(title, "en-GB")).toBe("Debater");
     expect(localized(title, undefined)).toBe("Debater");
   });
