@@ -27,8 +27,8 @@ const pictureChoice = new QuestionType({
   timeEstimateMinutes: 2,
   index: 300,
   scanning: {
-    instructions: `The answer should be a single string: the ID of one of the options, copied exactly from the \`optionIds\` setting. If there is no \`optionIds\` setting, use the image URL from the \`options\` setting instead.
-The printed sheet labels the pictures with letters, so the student will usually mark a letter: 'A' for the first option (index 0), 'B' for the second (index 1), etc. Convert that letter to the ID (or URL) at the same index. If the answer is not a letter that corresponds to one of the options, leave it as is.
+    instructions: `The answer should be a single string: one of the image URLs from the \`options\` setting, copied exactly.
+The printed sheet labels the pictures with letters, so the student will usually mark a letter: 'A' for the first option (index 0), 'B' for the second (index 1), etc. Convert that letter to the corresponding option URL. If the answer is not a letter that corresponds to one of the options, leave it as is.
 `,
   },
   settings: [
@@ -37,7 +37,7 @@ The printed sheet labels the pictures with letters, so the student will usually 
       type: "string-array",
       name: "Picture choice answer options",
       description:
-        "The choices shown to the student, each an object with a unique `id` and the image `url`. A plain image URL string is accepted too.",
+        "An array of image URL strings that represent the choices to the student.",
       hidden: true,
       required: true,
     },
@@ -46,7 +46,7 @@ The printed sheet labels the pictures with letters, so the student will usually 
       type: "string",
       name: "Correct answer",
       description:
-        "The `id` of the correct option. For options that are plain image URL strings, an exact copy of one of them.",
+        "The correct answer. Must be an exact copy of one of the image URLs in `options`.",
       hidden: true,
       required: true,
     },
