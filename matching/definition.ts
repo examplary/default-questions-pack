@@ -1,6 +1,8 @@
 import { QuestionType } from "@examplary/apps";
 
-export default new QuestionType({
+import validateQuestion from "./functions/validate-question";
+
+const matching = new QuestionType({
   id: "examplary.expansion.matching",
   name: {
     en: "Matching",
@@ -32,8 +34,10 @@ export default new QuestionType({
   "shuffle": false
 }
 
-Generate between 2 and 5 pairs. Do not include any other fields. Make sure that the left and right arrays contain unique items, and that the correctAnswer
-array contains pairs that EXACTLY match the items in the left and right arrays.
+Generate between 2 and 5 pairs. Do not include any other fields. Make sure that the left array contains unique items, and that the correctAnswer
+array contains one pair for every left item, with pairs that EXACTLY match the items in the left and right arrays.
+The right array needs one item for every left item, because the student can use each right item only once. If several left items have the same match,
+repeat that match in the right array for each of them, e.g. "right": ["Red", "Yellow", "Red"] when both "Apple" and "Cherry" are "Red".
 Put the items in the right array in a different order than their matches in the left array, since printed sheets show both lists in this exact order and the
 answers should not be guessable from the item positions.
 
@@ -396,3 +400,7 @@ Only do this if the answer is in the format of numbers and letters that correspo
     nl: "./matching/preview.nl.png",
   },
 });
+
+matching.addValidator(validateQuestion);
+
+export default matching;
