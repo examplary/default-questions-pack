@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "deploy:global": {
-      "dependsOn": ["build", "@examplary/api#deploy:global"],
+      "dependsOn": ["build"],
       "outputs": []
     }
   }
