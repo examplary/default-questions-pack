@@ -1,9 +1,10 @@
 {
   "$schema": "https://v2-8-12.turborepo.dev/schema.json",
   "extends": ["//"],
+  "tags": ["app"],
   "tasks": {
     "deploy:global": {
-      "dependsOn": ["build", "@examplary/api#deploy:global"],
+      "dependsOn": ["build"],
       "outputs": []
     }
   }
