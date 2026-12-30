@@ -30,6 +30,7 @@ const fillInBlank = new QuestionType({
 There needs to be at least one blank (___) in the text, and the correctAnswer array needs to have the same number of entries as there are blanks in the text. 
 Only include the text with blanks in the \`text\` field in the settings. Do not add it to the description, and do not give away the correct answers other than 
 in the \`correctAnswer\` field in the settings. Do not include underscores within <inline-math> expressions.
+If other answers are also correct for a blank, list them all in \`alternativeAnswers\`, with one list per blank: {"text": "___ fliegst du?", "correctAnswer": ["Wann"], "alternativeAnswers": [["Wohin"]]}
 Since this question type is either always good or wrong, by default make sure this question has a 1 point value, unless otherwise specified.
 Make sure the words to fill in are not used in the title or description of the question.
 `,
